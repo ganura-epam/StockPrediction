@@ -1,0 +1,149 @@
+# Stock Prediction Configuration File
+
+# Data Configuration
+data:
+  sequence_length: 60  # Number of days of historical data for LSTM input
+  train_split: 0.7     # 70% for training
+  val_split: 0.15      # 15% for validation
+  test_split: 0.15     # 15% for testing
+
+  # Data fetching
+  default_start_date: "2019-01-01"
+  download_timeout: 30  # seconds
+  cache_data: true
+  data_dir: "data/"
+
+# Model Architecture
+model:
+  lstm_units: [128, 64, 32]  # Units in each LSTM layer
+  dropout_rate: 0.2
+  dense_units: 16
+  activation: "relu"
+  output_activation: "linear"
+
+  # Compilation
+  loss: "mse"  # Options: mse, mae, huber
+  optimizer: "adam"
+  learning_rate: 0.001
+
+  # Training
+  batch_size: 32
+  epochs: 100
+  validation_split: 0.15
+  shuffle: false  # Don't shuffle time series data
+
+# Feature Engineering
+features:
+  # Technical indicators to compute
+  technical_indicators:
+    # Moving averages
+    - SMA_10
+    - SMA_20
+    - SMA_50
+    - EMA_12
+    - EMA_26
+
+    # Momentum
+    - RSI_14
+    - MACD
+    - MACD_signal
+    - MACD_hist
+    - Stoch_K
+    - Stoch_D
+
+    # Volatility
+    - BB_upper
+    - BB_middle
+    - BB_lower
+    - ATR_14
+
+    # Volume
+    - OBV
+    - Volume_SMA
+
+  # Price-based features
+  price_features:
+    - returns
+    - log_returns
+    - price_change
+    - high_low_range
+    - open_close_range
+
+  # Temporal features
+  temporal_features:
+    - day_of_week
+    - month
+    - quarter
+    - is_month_start
+    - is_month_end
+    - is_quarter_end
+
+  # Normalization
+  normalization:
+    method: "minmax"  # Options: minmax, standard, robust
+    feature_range: [0, 1]
+
+# Training Configuration
+training:
+  # Callbacks
+  early_stopping:
+    monitor: "val_loss"
+    patience: 10
+    min_delta: 0.0001
+    restore_best_weights: true
+
+  reduce_lr:
+    monitor: "val_loss"
+    factor: 0.5
+    patience: 5
+    min_lr: 0.00001
+
+  model_checkpoint:
+    monitor: "val_loss"
+    save_best_only: true
+    save_weights_only: false
+    mode: "min"
+
+  # Paths
+  checkpoint_dir: "models/saved_models/"
+  logs_dir: "logs/"
+  tensorboard_dir: "logs/tensorboard/"
+
+# Prediction Configuration
+prediction:
+  # Confidence intervals
+  confidence_level: 0.95
+  n_simulations: 100  # For Monte Carlo Dropout
+
+  # Prediction modes
+  use_monte_carlo: true
+  dropout_at_inference: true
+
+# Evaluation Configuration
+evaluation:
+  metrics:
+    - rmse
+    - mae
+    - mape
+    - r2
+    - directional_accuracy
+
+  # Backtesting
+  backtest:
+    walk_forward: true
+    rolling_window: 252  # Trading days in a year
+    step_size: 21  # Monthly retraining
+
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/stock_prediction.log"
+  console: true
+
+# System
+system:
+  random_seed: 42
+  use_gpu: true
+  gpu_memory_growth: true
+  mixed_precision: false

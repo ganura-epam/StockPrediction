@@ -1,0 +1,56 @@
+# Core ML/DL frameworks
+tensorflow>=2.13.0
+numpy>=1.24.0
+pandas>=2.0.0
+scikit-learn>=1.3.0
+
+# Data acquisition
+yfinance>=0.2.28
+
+# Technical indicators
+pandas-ta>=0.3.14b
+ta-lib-bin>=0.4.26; sys_platform == 'win32'
+
+# Visualization
+plotly>=5.17.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Web dashboard
+streamlit>=1.28.0
+
+# Configuration
+pyyaml>=6.0
+
+# Utilities
+python-dateutil>=2.8.2
+pytz>=2023.3
+
+# Model monitoring
+tensorboard>=2.13.0
+
+# Statistical analysis
+scipy>=1.11.0
+statsmodels>=0.14.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Jupyter
+jupyter>=1.0.0
+ipykernel>=6.25.0
+ipywidgets>=8.1.0
+
+# Logging
+colorlog>=6.7.0
+
+# Progress bars
+tqdm>=4.66.0
+
+# Data validation
+pandas-datareader>=0.10.0
+
+# Optional but recommended
+# arch>=6.2.0  # GARCH models for volatility
+# fredapi>=0.5.1  # Economic indicators (requires API key)

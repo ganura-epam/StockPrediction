@@ -1,0 +1,161 @@
+# Trading Strategy Configuration
+
+# Risk Management
+risk:
+  # Position sizing
+  max_position_size: 0.20  # 20% of portfolio per position
+  max_portfolio_risk: 0.03  # 3% maximum portfolio risk
+  max_trade_risk: 0.02  # 2% maximum risk per trade
+
+  # Stop loss
+  stop_loss_pct: 0.05  # 5% stop loss
+  trailing_stop: true
+  trailing_stop_pct: 0.03  # 3% trailing stop
+
+  # Take profit
+  take_profit_pct: 0.10  # 10% take profit target
+  use_dynamic_targets: true
+
+  # Diversification
+  max_stocks: 10  # Maximum number of stocks to hold
+  min_correlation: -0.5  # Minimum correlation between stocks
+
+# Trading Signals
+signals:
+  # Prediction thresholds
+  confidence_threshold: 0.6  # Minimum confidence to trade (0-1)
+  price_change_threshold: 0.02  # 2% minimum predicted price movement
+
+  # Signal strength
+  strong_buy_threshold: 0.05  # 5% predicted increase
+  buy_threshold: 0.02  # 2% predicted increase
+  hold_range: [-0.02, 0.02]  # -2% to +2% = hold
+  sell_threshold: -0.02  # 2% predicted decrease
+  strong_sell_threshold: -0.05  # 5% predicted decrease
+
+  # Signal filters
+  min_volume: 1000000  # Minimum daily volume
+  min_price: 5.0  # Minimum stock price (avoid penny stocks)
+  max_spread: 0.01  # Maximum bid-ask spread (1%)
+
+# Transaction Costs
+costs:
+  commission: 0.0  # $0 commission (most modern brokers)
+  transaction_cost: 0.001  # 0.1% transaction cost (slippage, etc.)
+  spread_cost: 0.0005  # 0.05% spread cost
+  tax_rate: 0.0  # Short-term capital gains (if applicable)
+
+# Backtesting
+backtest:
+  # Initial conditions
+  initial_capital: 100000  # $100,000 starting capital
+  reinvest_dividends: true
+  compound_returns: true
+
+  # Rebalancing
+  rebalance_frequency: "monthly"  # Options: daily, weekly, monthly, quarterly
+  rebalance_threshold: 0.05  # Rebalance if allocation drifts > 5%
+
+  # Performance benchmarks
+  benchmark: "SPY"  # S&P 500 ETF as benchmark
+  risk_free_rate: 0.03  # 3% annual risk-free rate (T-bills)
+
+# Risk Metrics Thresholds
+metrics:
+  # Sharpe ratio
+  min_sharpe: 1.0  # Minimum acceptable Sharpe ratio
+  target_sharpe: 2.0  # Target Sharpe ratio
+
+  # Maximum drawdown
+  max_drawdown: 0.20  # 20% maximum acceptable drawdown
+  drawdown_alert: 0.15  # Alert at 15% drawdown
+
+  # Win rate
+  min_win_rate: 0.55  # 55% minimum win rate
+  target_win_rate: 0.65  # 65% target win rate
+
+  # Volatility
+  max_volatility: 0.30  # 30% maximum annual volatility
+  target_volatility: 0.15  # 15% target annual volatility
+
+  # Value at Risk (VaR)
+  var_confidence: 0.95  # 95% confidence level
+  max_var: 0.05  # 5% maximum 1-day VaR
+
+# Model Performance
+model:
+  # Accuracy thresholds
+  min_rmse_threshold: 10.0  # Maximum acceptable RMSE
+  min_directional_accuracy: 0.55  # 55% minimum directional accuracy
+  min_r2: 0.60  # 60% minimum R-squared
+
+  # Retraining triggers
+  retrain_when_accuracy_drops: true
+  accuracy_drop_threshold: 0.10  # Retrain if accuracy drops 10%
+  retrain_frequency: "monthly"  # Regular retraining schedule
+  min_training_days: 504  # Minimum 2 years of data
+
+# Market Conditions
+market:
+  # Volatility regimes
+  low_volatility: 0.10  # < 10% annual volatility
+  normal_volatility: [0.10, 0.20]  # 10-20% annual volatility
+  high_volatility: 0.20  # > 20% annual volatility
+
+  # Adjust strategy based on volatility
+  reduce_risk_high_vol: true
+  vol_adjustment_factor: 0.5  # Reduce position size by 50% in high vol
+
+  # Market trend filters
+  use_trend_filter: true
+  trend_ma_period: 200  # 200-day moving average for trend
+  only_trade_uptrend: false  # Trade in all market conditions
+
+# Execution
+execution:
+  # Order types
+  default_order_type: "limit"  # Options: market, limit, stop
+  limit_offset: 0.001  # 0.1% offset for limit orders
+
+  # Timing
+  trade_on_open: false  # Trade at market open
+  trade_on_close: true  # Trade at market close
+  avoid_first_15min: true  # Avoid first 15 minutes of trading
+  avoid_last_15min: true  # Avoid last 15 minutes of trading
+
+  # Partial fills
+  allow_partial_fills: true
+  min_fill_percentage: 0.9  # Minimum 90% fill required
+
+# Alerts
+alerts:
+  # Alert conditions
+  alert_on_signal: true
+  alert_on_stop_loss: true
+  alert_on_take_profit: true
+  alert_on_high_confidence: true
+  high_confidence_threshold: 0.8  # Alert if confidence > 80%
+
+  # Alert channels
+  console: true
+  log_file: true
+  email: false  # Implement if needed
+  webhook: false  # Implement if needed
+
+# Reporting
+reporting:
+  # Report generation
+  daily_summary: true
+  weekly_report: true
+  monthly_report: true
+
+  # Report contents
+  include_metrics: true
+  include_charts: true
+  include_trades: true
+  include_risk_analysis: true
+
+  # Storage
+  report_dir: "data/reports/"
+  save_reports: true
+  report_format: "html"  # Options: html, pdf, csv
